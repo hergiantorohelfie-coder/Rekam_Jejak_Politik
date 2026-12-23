@@ -1,0 +1,10 @@
+{% macro foto_politikus(p, ukuran="sedang") %}
+<div class="foto-wrap foto-{{ ukuran }}{% if p.hoaks %} foto-hoaks{% endif %}">
+    {% if p.foto %}
+        <img src="{{ url_for('static', filename='uploads/' ~ p.foto) }}" alt="Foto {{ p.nama }}">
+    {% else %}
+        <div class="foto-kosong">{{ p.nama[:1]|upper }}</div>
+    {% endif %}
+    {% if p.hoaks %}<span class="stempel">HOAKS</span>{% endif %}
+</div>
+{% endmacro %}

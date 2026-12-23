@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block isi %}
+{% from "_komponen.html" import foto_politikus %}
+<div class="card">
+    <h2>Bandingkan Politikus</h2>
+    <p>Pilih 2 sampai 3 politikus.</p>
+    <form method="get">
+        {% for p in semua %}
+        <label style="font-weight:normal;">
+            <input type="checkbox" name="id" value="{{ p.id }}" {% if p.id in ids %}checked{% endif %}>
+            {{ p.nama }} ({{ p.partai or "-" }})
+        </label>
+        {% endfor %}
+        <button type="submit">Bandingkan</button>
+    </form>
+</div>
+
+{% if hasil %}
+<div class="grid">
+    {% for h in hasil %}
+    <div class="card">
+        {{ foto_politikus(h.p, 'kecil') }}
+        <h3><a href="{{ url_for('detail', pid=h.p.id) }}">{{ h.p.nama }}</a></h3>
+        <p>Partai: {{ h.p.partai or "-" }}</p>
+        <p><strong>Jabatan:</strong></p>
+        <ul>
+            {% for j in h.jabatan %}<li>{{ j.nama_jabatan }} ({{ j.periode() }})</li>
+            {% else %}<li>-</li>{% endfor %}
+        </ul>
+        <p>{{ h.analisis.ringkasan_teks() }}</p>
+        <p>Skor indikatif: <strong>{{ h.analisis.total_skor() }}</strong></p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

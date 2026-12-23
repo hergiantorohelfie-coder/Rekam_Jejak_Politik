@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block isi %}
+{% from "_komponen.html" import foto_politikus %}
+<div class="card">
+    <h2>{{ judul }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        <label>Nama</label>
+        <input type="text" name="nama" value="{{ p.nama }}" required>
+        <label>Partai</label>
+        <input type="text" name="partai" value="{{ p.partai }}">
+        <label>Bio singkat (sertakan sumber jika ada)</label>
+        <textarea name="bio" rows="4">{{ p.bio }}</textarea>
+
+        <label>Foto (PNG, JPG, atau WEBP, maksimal 2 MB)</label>
+        {% if p.foto %}
+            {{ foto_politikus(p, 'kecil') }}
+            <small>Pilih file baru hanya jika ingin mengganti foto.</small><br>
+        {% endif %}
+        <input type="file" name="foto" accept=".png,.jpg,.jpeg,.webp">
+        <small>Gunakan foto resmi atau berlisensi, dan tulis sumber fotonya di bio.</small>
+
+        <label style="font-weight:normal;margin-top:16px;">
+            <input type="checkbox" name="hoaks" value="1" {% if p.hoaks %}checked{% endif %}>
+            Tandai <strong>HOAKS</strong> (sosok fiktif atau klaim jabatan terbukti hoaks)
+        </label>
+        <label>Link cek fakta (wajib jika ditandai hoaks)</label>
+        <input type="url" name="link_cek_fakta" value="{{ p.link_cek_fakta }}" placeholder="https://...">
+
+        <button type="submit">Simpan</button>
+        <a class="btn btn-abu" href="{{ url_for('index') }}">Batal</a>
+    </form>
+</div>
+{% endblock %}

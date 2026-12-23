@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="card" style="max-width:400px;margin:auto;">
+    <h2>Daftar Akun</h2>
+    <form method="post">
+        <label>Username (min. 3 karakter)</label>
+        <input type="text" name="username" required>
+        <label>Password (min. 6 karakter)</label>
+        <input type="password" name="password" required>
+        <button type="submit">Daftar</button>
+    </form>
+    <p>Sudah punya akun? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}
