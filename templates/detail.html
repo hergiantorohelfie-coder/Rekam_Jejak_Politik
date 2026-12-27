@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block isi %}
+{% from "_komponen.html" import foto_politikus %}
+<div class="card">
+    <div class="profil">
+        {{ foto_politikus(p, 'besar') }}
+        <div>
+            <h2>{{ p.nama }}</h2>
+            <p>Partai: {{ p.partai or "-" }}</p>
+            <p>{{ p.bio or "Belum ada bio." }}</p>
+            {% if p.hoaks %}
+            <div class="banner-hoaks">
+                <strong>Terbukti hoaks.</strong> Sosok atau klaim jabatan ini dinyatakan tidak benar.
+                <a href="{{ p.link_cek_fakta }}" target="_blank" rel="noopener">Lihat cek fakta</a>
+            </div>
+            {% endif %}
+            {% if user.bisa_kelola_data() %}
+                <a class="btn" href="{{ url_for('ubah_politikus', pid=p.id) }}">Ubah</a>
+                <form class="inline" method="post" action="{{ url_for('hapus_politikus', pid=p.id) }}"
+                      onsubmit="return confirm('Hapus politikus ini beserta semua jabatan dan beritanya?')">
+                    <button class="btn-merah" type="submit">Hapus</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Ringkasan Rekam Jejak</h3>
+    <p>{{ analisis.ringkasan_teks() }}</p>
+    {% if analisis.total() %}
+    <p>Per jenis:
+        {% for jenis, jml in analisis.jumlah_per_jenis().items() %}{{ jenis }} ({{ jml }}){% if not loop.last %}, {% endif %}{% endfor %}
+    </p>
+    <p>Per media:
+        {% for media, jml in analisis.jumlah_per_media().items() %}{{ media }} ({{ jml }}){% if not loop.last %}, {% endif %}{% endfor %}
+    </p>
+    <p>Skor indikatif (sentimen x bobot jenis): <strong>{{ analisis.total_skor() }}</strong>
+       <small>(hanya angka bantu, bukan penilaian "terpercaya" atau tidak)</small></p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Riwayat Jabatan</h3>
+    {% if jabatan %}
+    <table>
+        <tr><th>Jabatan</th><th>Periode</th><th></th></tr>
+        {% for j in jabatan %}
+        <tr>
+            <td>{{ j.nama_jabatan }}</td>
+            <td>{{ j.periode() }}</td>
+            <td>
+                {% if user.bisa_kelola_data() %}
+                <form class="inline" method="post" action="{{ url_for('hapus_jabatan', jid=j.id) }}"
+                      onsubmit="return confirm('Hapus jabatan ini?')">
+                    <button class="btn-merah" type="submit" style="margin:0;">Hapus</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>Belum ada data jabatan.</p>
+    {% endif %}
+    {% if user.bisa_kelola_data() %}
+        <a class="btn" href="{{ url_for('tambah_jabatan', pid=p.id) }}">+ Tambah Jabatan</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Berita</h3>
+    {% for b in berita %}
+    <div style="border-bottom:1px solid #e3e3e3;padding:10px 0;">
+        <strong>{{ b.deskripsi() }}</strong>
+        <span class="badge {{ b.sentimen }}">{{ b.sentimen }}</span><br>
+        <small>{{ b.media }} - {{ b.tanggal }}</small>
+        {% if b.ringkasan %}<p>{{ b.ringkasan }}</p>{% endif %}
+        {% if b.url %}<a href="{{ b.url }}" target="_blank" rel="noopener">Baca sumber</a>{% endif %}
+        {% if user.bisa_kelola_data() %}
+        <div>
+            <a class="btn" href="{{ url_for('ubah_berita', bid=b.id) }}">Ubah</a>
+            <form class="inline" method="post" action="{{ url_for('hapus_berita', bid=b.id) }}"
+                  onsubmit="return confirm('Hapus berita ini?')">
+                <button class="btn-merah" type="submit">Hapus</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+        <p>Belum ada berita.</p>
+    {% endfor %}
+    {% if user.bisa_kelola_data() %}
+        <a class="btn" href="{{ url_for('tambah_berita', pid=p.id) }}">+ Tambah Berita</a>
+    {% endif %}
+</div>
+{% endblock %}

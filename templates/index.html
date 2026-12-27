@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block isi %}
+{% from "_komponen.html" import foto_politikus %}
+<div class="card">
+    <h2>Daftar Politikus</h2>
+    <form method="get" style="display:flex;gap:8px;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Cari nama atau partai...">
+        <button type="submit" style="margin-top:4px;">Cari</button>
+    </form>
+    {% if user.bisa_kelola_data() %}
+        <a class="btn" href="{{ url_for('tambah_politikus') }}">+ Tambah Politikus</a>
+    {% endif %}
+</div>
+{% if daftar %}
+<div class="grid">
+    {% for p in daftar %}
+    <div class="card">
+        {{ foto_politikus(p, 'sedang') }}
+        <h3>{{ p.nama }}</h3>
+        <p>Partai: {{ p.partai or "-" }}</p>
+        <a class="btn" href="{{ url_for('detail', pid=p.id) }}">Lihat Rekam Jejak</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">Belum ada data politikus.</div>
+{% endif %}
+{% endblock %}

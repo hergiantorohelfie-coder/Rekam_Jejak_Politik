@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="card">
+    <h2>{{ judul }} - {{ p.nama }}</h2>
+    <form method="post">
+        <label>Judul berita</label>
+        <input type="text" name="judul" value="{{ b.judul if b else '' }}" required>
+        <label>Media</label>
+        <input type="text" name="media" value="{{ b.media if b else '' }}" required>
+        <label>Tanggal terbit</label>
+        <input type="date" name="tanggal" value="{{ b.tanggal if b else '' }}" required>
+        <label>Link berita (sumber)</label>
+        <input type="url" name="url" value="{{ b.url if b else '' }}">
+        <label>Ringkasan</label>
+        <textarea name="ringkasan" rows="3">{{ b.ringkasan if b else '' }}</textarea>
+        <label>Jenis berita</label>
+        <select name="jenis">
+            {% for nama in jenis_list %}
+            <option value="{{ nama }}" {% if b and b.jenis == nama %}selected{% endif %}>{{ nama|capitalize }}</option>
+            {% endfor %}
+        </select>
+        <label>Sentimen (penilaian admin atas isi berita)</label>
+        <select name="sentimen">
+            {% for s in sentimen_list %}
+            <option value="{{ s }}" {% if b and b.sentimen == s %}selected{% endif %}>{{ s|capitalize }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Simpan</button>
+        <a class="btn btn-abu" href="{{ url_for('detail', pid=p.id) }}">Batal</a>
+    </form>
+</div>
+{% endblock %}

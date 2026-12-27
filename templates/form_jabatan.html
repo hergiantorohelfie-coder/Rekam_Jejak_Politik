@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="card">
+    <h2>Tambah Jabatan untuk {{ p.nama }}</h2>
+    <form method="post">
+        <label>Nama jabatan</label>
+        <input type="text" name="nama_jabatan" required>
+        <label>Tahun mulai</label>
+        <input type="number" name="tahun_mulai" required>
+        <label>Tahun selesai (kosongkan jika masih menjabat)</label>
+        <input type="number" name="tahun_selesai">
+        <button type="submit">Simpan</button>
+        <a class="btn btn-abu" href="{{ url_for('detail', pid=p.id) }}">Batal</a>
+    </form>
+</div>
+{% endblock %}
